@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "demo",
+      "name": "ตัวอย่าง Game Project",
+      "goal": "แม่แบบแผนพัฒนาเกม — ยังไม่ได้ดำเนินงานจริง",
+      "repo": "",
+      "nodes": [
+        {
+          "id": "design",
+          "parent": null,
+          "kind": "group",
+          "title": "01 · Game Design",
+          "description": "กำหนดวิสัยทัศน์และวงจรการเล่น"
+        },
+        {
+          "id": "design-loop",
+          "parent": "design",
+          "kind": "task",
+          "title": "กำหนด Core Gameplay Loop",
+          "description": "อธิบายสิ่งที่ผู้เล่นทำซ้ำและรางวัลที่ได้รับ",
+          "acceptance": "มีเอกสาร GDD และตัวอย่างวงจรการเล่นที่ตรวจสอบได้",
+          "agent": "Game Designer",
+          "deps": [],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "design-scope",
+          "parent": "design",
+          "kind": "task",
+          "title": "กำหนดขอบเขต MVP",
+          "description": "เลือกฟีเจอร์จำเป็นและตัดสิ่งที่ยังไม่ต้องทำ",
+          "acceptance": "มีรายการฟีเจอร์ MVP และเกณฑ์จบงาน",
+          "agent": "Project Manager",
+          "deps": [
+            "design-loop"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "engine",
+          "parent": null,
+          "kind": "group",
+          "title": "02 · Core Engine",
+          "description": "วางโครงสร้างเกมและระบบพื้นฐาน"
+        },
+        {
+          "id": "engine-base",
+          "parent": "engine",
+          "kind": "task",
+          "title": "สร้างโครงสร้างโปรเจกต์",
+          "description": "เลือก engine และจัดโครงสร้างไฟล์",
+          "acceptance": "เปิดโปรเจกต์ได้และมี build พื้นฐาน",
+          "agent": "Engine Developer",
+          "deps": [
+            "design-scope"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "engine-controls",
+          "parent": "engine",
+          "kind": "task",
+          "title": "ระบบควบคุมผู้เล่น",
+          "description": "สร้างระบบ input, movement และ camera",
+          "acceptance": "ทดลองควบคุมได้บนแพลตฟอร์มเป้าหมาย",
+          "agent": "Gameplay Developer",
+          "deps": [
+            "engine-base"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "gameplay",
+          "parent": null,
+          "kind": "group",
+          "title": "03 · Gameplay Systems",
+          "description": "สร้างระบบที่ทำให้เกมเล่นได้"
+        },
+        {
+          "id": "gameplay-core",
+          "parent": "gameplay",
+          "kind": "group",
+          "title": "Core Gameplay",
+          "description": "ระบบหลักของเกม"
+        },
+        {
+          "id": "gameplay-action",
+          "parent": "gameplay-core",
+          "kind": "task",
+          "title": "สร้างกลไกการเล่นหลัก",
+          "description": "ทำกลไกที่กำหนดใน GDD",
+          "acceptance": "เล่น core loop ได้ครบหนึ่งรอบ",
+          "agent": "Gameplay Developer",
+          "deps": [
+            "engine-controls"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "gameplay-progression",
+          "parent": "gameplay",
+          "kind": "task",
+          "title": "ระบบความก้าวหน้าและรางวัล",
+          "description": "กำหนด reward และ progression ตามประเภทเกม",
+          "acceptance": "ระบบบันทึกความก้าวหน้าและให้รางวัลถูกต้อง",
+          "agent": "Gameplay Developer",
+          "deps": [
+            "gameplay-action"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "world",
+          "parent": null,
+          "kind": "group",
+          "title": "04 · World & Content",
+          "description": "ฉาก ด่าน NPC และเนื้อหา"
+        },
+        {
+          "id": "world-prototype",
+          "parent": "world",
+          "kind": "task",
+          "title": "สร้างฉากทดสอบแรก",
+          "description": "สร้างพื้นที่ให้ทดลองกลไกหลัก",
+          "acceptance": "โหลดฉากและเล่นทดสอบได้",
+          "agent": "Level Designer",
+          "deps": [
+            "engine-base"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "art",
+          "parent": null,
+          "kind": "group",
+          "title": "05 · Art & Audio",
+          "description": "ภาพ ตัวละคร แอนิเมชัน เสียง"
+        },
+        {
+          "id": "art-style",
+          "parent": "art",
+          "kind": "task",
+          "title": "กำหนด Art Direction",
+          "description": "สร้างแนวทางภาพและเสียง",
+          "acceptance": "มี style guide หรือ asset ตัวอย่างที่อนุมัติแล้ว",
+          "agent": "Art Director",
+          "deps": [
+            "design-scope"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "ui",
+          "parent": null,
+          "kind": "group",
+          "title": "06 · UI / UX",
+          "description": "หน้าจอและประสบการณ์ผู้เล่น"
+        },
+        {
+          "id": "ui-hud",
+          "parent": "ui",
+          "kind": "task",
+          "title": "ออกแบบ HUD และเมนูหลัก",
+          "description": "ออกแบบหน้าจอสำหรับ core gameplay",
+          "acceptance": "ผู้เล่นเข้าถึงฟังก์ชันหลักได้บนมือถือ",
+          "agent": "UI Designer",
+          "deps": [
+            "design-loop"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "online",
+          "parent": null,
+          "kind": "group",
+          "title": "07 · Save / Multiplayer",
+          "description": "ระบบบันทึกและออนไลน์ หากจำเป็น"
+        },
+        {
+          "id": "save-plan",
+          "parent": "online",
+          "kind": "task",
+          "title": "กำหนดระบบบันทึกข้อมูล",
+          "description": "ออกแบบข้อมูลที่ต้องบันทึกและพิจารณา multiplayer",
+          "acceptance": "มี schema และวิธีโหลดข้อมูลกลับ",
+          "agent": "Backend Developer",
+          "deps": [
+            "design-scope"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "release",
+          "parent": null,
+          "kind": "group",
+          "title": "08 · QA & Release",
+          "description": "ทดสอบและเตรียมเผยแพร่"
+        },
+        {
+          "id": "qa",
+          "parent": "release",
+          "kind": "task",
+          "title": "ทดสอบ Playable Build",
+          "description": "ทดสอบ core loop, input, ฉากและ UI",
+          "acceptance": "มี build ทดสอบ ผล QA และรายการปัญหา",
+          "agent": "QA Reviewer",
+          "deps": [
+            "gameplay-action",
+            "world-prototype",
+            "ui-hud"
+          ],
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "ship",
+          "parent": "release",
+          "kind": "task",
+          "title": "อนุมัติ MVP",
+          "description": "ผู้กำกับทดลองเกมและอนุมัติขอบเขต",
+          "acceptance": "มีลิงก์ build และบันทึกการอนุมัติ",
+          "agent": "Game Director",
+          "deps": [
+            "qa",
+            "gameplay-progression",
+            "art-style",
+            "save-plan"
+          ],
+          "status": "planned",
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}
